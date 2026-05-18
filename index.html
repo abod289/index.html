@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>جبريل الحقب | الأمن السيبراني</title>
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scroll */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2dd4bf;
+            border-radius: 10px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.3);
+            padding: 18px 0;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2dd4bf, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #cbd5e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1.05rem;
+        }
+        .nav-links a:hover {
+            color: #2dd4bf;
+            border-bottom: 2px solid #2dd4bf;
+            padding-bottom: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 90px 0 70px;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #e2e8f0, #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero .name-highlight {
+            font-size: 1.8rem;
+            margin: 20px 0 15px;
+            color: #b9f3f0;
+        }
+        .hero .name-highlight span {
+            color: #2dd4bf;
+            font-weight: bold;
+            border-right: 3px solid #2dd4bf;
+            padding-right: 12px;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #b9c7dd;
+        }
+        .btn-group {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.25s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary {
+            background: #2dd4bf;
+            color: #0a0f1e;
+            border: none;
+            box-shadow: 0 5px 15px rgba(45, 212, 191, 0.3);
+        }
+        .btn-primary:hover {
+            background: #14b8a6;
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            border: 1.5px solid #2dd4bf;
+            color: #2dd4bf;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #2dd4bf20;
+            transform: translateY(-3px);
+        }
+
+        /* sections general */
+        .section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.15);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2dd4bf;
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+
+        /* services cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: rgba(21, 31, 55, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 30px 20px;
+            border-radius: 28px;
+            transition: 0.3s;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #2dd4bf;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4);
+        }
+        .service-card i {
+            font-size: 2.8rem;
+            color: #2dd4bf;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: #cbd5e6;
+        }
+
+        /* about & stats */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .about-text {
+            flex: 1.5;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: #2dd4bf;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+        .stats {
+            flex: 1;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stat-item {
+            background: #0f172a80;
+            padding: 25px 20px;
+            border-radius: 30px;
+            text-align: center;
+            min-width: 130px;
+            border: 1px solid #2dd4bf40;
+        }
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #2dd4bf;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* contact form */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #0c1122;
+            border-radius: 38px;
+            padding: 40px;
+            border: 1px solid #2dd4bf30;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2dd4bf;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .info-item i {
+            font-size: 1.6rem;
+            width: 40px;
+            color: #2dd4bf;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 30px;
+            color: #f1f5f9;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 2px #2dd4bf30;
+        }
+        button[type="submit"] {
+            background: #2dd4bf;
+            color: #0a0f1e;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        button[type="submit"]:hover {
+            background: #14b8a6;
+        }
+
+        /* Footer */
+        footer {
+            background: #060b17;
+            padding: 35px 0;
+            text-align: center;
+            border-top: 1px solid #2dd4bf20;
+        }
+        .footer-content p {
+            margin: 10px 0;
+            color: #8e9bb5;
+        }
+        .social-icons a {
+            color: #cbd5e6;
+            font-size: 1.6rem;
+            margin: 0 12px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .social-icons a:hover {
+            color: #2dd4bf;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 780px) {
+            .nav {
+                flex-direction: column;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="nav">
+            <div class="logo">
+                <h1>CyberShield</h1>
+                <p>جبريل الحقب · أمن سيبراني متقدم</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#about">عن جبريل</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero">
+            <h2>الأمن السيبراني بثقة واحترافية</h2>
+            <div class="name-highlight">
+                <span>جبريل الحقب</span> — خبير حماية الأنظمة
+            </div>
+            <p>نحمي بياناتك وبنيتك التحتية الرقمية بأحدث التقنيات والاستراتيجيات الهجومية الدفاعية. ثقتك أمانة، ونجاحك هدفنا.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-shield-haltered"></i> استشارة مجانية</a>
+                <a href="#services" class="btn btn-outline"><i class="fas fa-laptop-code"></i> اكتشف خدماتنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">خدمات الأمن السيبراني</h2>
+            <div class="cards-grid">
+                <div class="service-card">
+                    <i class="fas fa-search"></i>
+                    <h3>اختبار الاختراق</h3>
+                    <p>محاكاة هجمات حقيقية لقياس نقاط الضعف وتقديم تقارير تفصيلية مع حلول فورية.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3>الوعي الأمني</h3>
+                    <p>تدريب الفرق والموظفين على مكافحة التصيد والهندسة الاجتماعية والسلوك الآمن.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                    <h3>أمن السحابة</h3>
+                    <p>تأمين البيئات السحابية (AWS, Azure) وتطبيق سياسات الحماية المتقدمة.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>استجابة للحوادث</h3>
+                    <p>فريق جاهز للتعامل مع الاختراقات وتقليل الأضرار واستعادة البيانات بسرعة.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-code-branch"></i>
+                    <h3>مراجعة الكود الآمن</h3>
+                    <p>تحليل أكواد التطبيقات لاكتشاف الثغرات الأمنية قبل الإطلاق.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>أمن الشبكات</h3>
+                    <p>تصميم جدران نارية، أنظمة كشف التسلل، ومراقبة مستمرة للشبكات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (جبريل الحقب) -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">من هو جبريل الحقب؟</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>خبير أمن سيبراني معتمد</h3>
+                    <p>جبريل الحقب، مستشار ومحلل أمني بخبرة تمتد لأكثر من 8 سنوات في مجال الأمن السيبراني وهندسة الدفاع الرقمي. عمل مع العديد من المؤسسات المالية والشركات التقنية الكبرى لتعزيز بنيتها الأمنية وحماية أصولها الرقمية.</p>
+                    <p>يحمل جبريل شهادات مهنية عالمية مثل CISSP، CEH، وOSCP. يعتمد في منهجيته على "الدفاع الاستباقي" وتوقع الهجمات قبل حدوثها، بالإضافة إلى تقديم حلول مخصصة تناسب كل بيئة رقمية.</p>
+                    <p>رؤيتي: بناء فضاء إلكتروني آمن للشركات والأفراد، وتعزيز ثقافة الأمن السيبراني في العالم العربي.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">+150</div>
+                        <div class="stat-label">مشروع آمن</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">+98%</div>
+                        <div class="stat-label">رضا العملاء</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">دعم استجابة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">تواصل مع الخبير جبريل الحقب</h2>
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <h3>للاستشارات والخدمات</h3>
+                    <p>يمكنك التواصل عبر البريد الإلكتروني أو وسائل التواصل، وسيتم الرد خلال 24 ساعة.</p>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>jibril.alhaq@cybershield.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+966 5X XXX XXXX</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                    <div class="social-icons" style="margin-top: 30px;">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="cyberForm" action="#" method="post">
+                        <div class="input-group">
+                            <input type="text" id="name" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="phone" placeholder="رقم الجوال (اختياري)">
+                        </div>
+                        <div class="input-group">
+                            <textarea id="message" rows="4" placeholder="نوع الخدمة أو تفاصيل الاستشارة..." required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+                    </form>
+                    <div id="formStatus" style="margin-top: 18px; font-size: 0.9rem; text-align: center;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <p>© 2025 جبريل الحقب — جميع الحقوق محفوظة | متخصصون في الأمن السيبراني والدفاع الرقمي</p>
+        <p><i class="fas fa-shield-alt"></i> حماية بياناتك هي أولويتنا</p>
+    </div>
+</footer>
+
+<script>
+    // JavaScript clean without errors – handle form submission simulation & additional interactive effect
+    (function() {
+        // Ensure DOM is ready
+        const form = document.getElementById('cyberForm');
+        const statusDiv = document.getElementById('formStatus');
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // get values
+                const name = document.getElementById('name')?.value.trim();
+                const email = document.getElementById('email')?.value.trim();
+                const message = document.getElementById('message')?.value.trim();
+
+                if (!name || !email || !message) {
+                    if(statusDiv) {
+                        statusDiv.innerHTML = '<span style="color:#f97316;">⚠️ الرجاء ملء الحقول الأساسية (الاسم، البريد، الرسالة).</span>';
+                        statusDiv.style.color = "#facc15";
+                    }
+                    return;
+                }
+                if (!email.includes('@') || !email.includes('.')) {
+                    if(statusDiv) statusDiv.innerHTML = '<span style="color:#f97316;">❌ البريد الإلكتروني غير صالح.</span>';
+                    return;
+                }
+
+                // simulate sending (without actual backend)
+                const btn = document.getElementById('submitBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> جاري الإرسال...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    if(statusDiv) {
+                        statusDiv.innerHTML = '<span style="color:#2dd4bf;">✅ تم إرسال طلبك بنجاح! سيتواصل معك جبريل الحقب قريباً.</span>';
+                    }
+                    form.reset();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    // clear success message after 5 seconds
+                    setTimeout(() => {
+                        if(statusDiv) statusDiv.innerHTML = '';
+                    }, 5000);
+                }, 1200);
+            });
+        }
+
+        // Smooth scrolling for anchor links with offset for fixed header
+        const navLinks = document.querySelectorAll('.nav-links a, .btn-group a');
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if (hash && hash.startsWith('#') && hash !== '#') {
+                    const targetId = hash.substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const offset = 70;
+                        const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+                        window.scrollTo({
+                            top: elementPosition - offset,
+                            behavior: 'smooth'
+                        });
+                        // update url without jumping
+                        history.pushState(null, null, hash);
+                    }
+                }
+            });
+        });
+
+        // simple scroll effect for header background
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 30) {
+                header.style.background = 'rgba(6, 11, 27, 0.95)';
+            } else {
+                header.style.background = 'rgba(10, 15, 30, 0.85)';
+            }
+        });
+    })();
+</script>
+</body>
+</html>
